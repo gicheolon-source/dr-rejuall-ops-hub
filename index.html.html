@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Rejuall · TikTok Ops Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0C0C0F;
+  --surface:#131318;
+  --surface2:#1A1A22;
+  --surface3:#20202A;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.10);
+  --text:#F0EEF8;
+  --text-soft:#9B98B0;
+  --text-muted:#52506A;
+  --tiktok:#FE2C55;
+  --tiktok2:#FF6B81;
+  --tiktok-pale:rgba(254,44,85,0.10);
+  --gold:#D4A017;
+  --gold-pale:rgba(212,160,23,0.10);
+  --green:#22C97A;
+  --green-pale:rgba(34,201,122,0.09);
+  --blue:#4F8EF7;
+  --blue-pale:rgba(79,142,247,0.09);
+  --purple:#9B6DFF;
+  --purple-pale:rgba(155,109,255,0.09);
+  --cyan:#00D4CC;
+  --cyan-pale:rgba(0,212,204,0.09);
+  --shadow:0 2px 16px rgba(0,0,0,0.4);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.5);
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:100;
+  transition:transform .25s;
+}
+.sidebar-logo{
+  padding:22px 20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.logo-badge{
+  display:flex;align-items:center;gap:10px;
+}
+.logo-gem{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--tiktok),#a01535);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white;
+}
+.logo-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.1}
+.logo-sub{font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.nav{flex:1;padding:16px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.nav-section{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);padding:10px 10px 4px;margin-top:4px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:10px;
+  cursor:pointer;transition:all .15s;
+  font-size:13px;font-weight:500;color:var(--text-soft);
+  border:none;background:transparent;width:100%;text-align:left;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--tiktok-pale);color:var(--tiktok);font-weight:600}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav-item .nav-badge{margin-left:auto;background:var(--tiktok);color:white;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sidebar-footer{padding:14px;border-top:1px solid var(--border)}
+.sidebar-user{display:flex;align-items:center;gap:9px}
+.user-av{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),#a07810);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.user-name{font-size:12px;font-weight:600;color:var(--text)}
+.user-role{font-size:10px;color:var(--text-muted)}
+
+/* ── MAIN ── */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  height:56px;background:rgba(12,12,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.page-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-badge{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:20px;
+  font-size:11px;font-weight:600;
+  background:var(--green-pale);color:var(--green);
+  border:1px solid rgba(34,201,122,0.2);
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* ── PAGES ── */
+.page{display:none;padding:24px 28px 40px;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION HEADER ── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text)}
+.section-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--tiktok);color:white}
+.btn-primary:hover{background:#d42548;transform:translateY(-1px)}
+.btn-ghost{background:var(--surface2);color:var(--text-soft);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2)}
+.btn-green{background:var(--green-pale);color:var(--green);border:1px solid rgba(34,201,122,.2)}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 20px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi-stripe{position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0}
+.kpi-icon{font-size:20px;margin-bottom:10px;display:block}
+.kpi-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px}
+.kpi-value{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--text);letter-spacing:-0.5px;line-height:1}
+.kpi-sub{font-size:11px;color:var(--text-muted);margin-top:5px}
+.kpi-change{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;margin-top:6px;padding:2px 7px;border-radius:10px}
+.change-up{background:var(--green-pale);color:var(--green)}
+.change-dn{background:rgba(254,44,85,.1);color:var(--tiktok)}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.card-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:13px;font-weight:600;color:var(--text)}
+.card-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+.card-body{padding:18px}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface2)}
+.tbl td{padding:11px 14px;font-size:12px;color:var(--text-soft);border-bottom:1px solid var(--border)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,0.02)}
+.tbl td strong{color:var(--text);font-weight:600}
+
+/* ── STATUS CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.chip-sent{background:var(--blue-pale);color:var(--blue)}
+.chip-posted{background:var(--green-pale);color:var(--green)}
+.chip-pending{background:var(--gold-pale);color:var(--gold)}
+.chip-none{background:var(--surface3);color:var(--text-muted)}
+.chip-hot{background:var(--tiktok-pale);color:var(--tiktok)}
+.chip-approved{background:var(--green-pale);color:var(--green)}
+
+/* ── TIER BADGES ── */
+.tier{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.5px}
+.tier-s{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000}
+.tier-a{background:var(--purple-pale);color:var(--purple)}
+.tier-b{background:var(--blue-pale);color:var(--blue)}
+.tier-c{background:var(--surface3);color:var(--text-muted)}
+
+/* ── GRID LAYOUTS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.mb-16{margin-bottom:16px}
+.mb-24{margin-bottom:24px}
+
+/* ── SEEDING BOARD ── */
+.seeding-filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-chip{padding:5px 14px;border-radius:20px;border:1px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all .15s}
+.filter-chip:hover{color:var(--text);border-color:var(--border2)}
+.filter-chip.active{border-color:var(--tiktok);background:var(--tiktok-pale);color:var(--tiktok);font-weight:600}
+.creator-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);transition:background .1s;cursor:pointer}
+.creator-row:hover{background:rgba(255,255,255,0.02)}
+.creator-row:last-child{border-bottom:none}
+.creator-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--tiktok),#800018);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.creator-info{flex:1;min-width:0}
+.creator-handle{font-size:13px;font-weight:600;color:var(--text)}
+.creator-meta{font-size:11px;color:var(--text-muted);margin-top:1px}
+.creator-stats{display:flex;gap:14px;flex-shrink:0}
+.c-stat{text-align:right}
+.c-stat-val{font-size:12px;font-weight:700;color:var(--text);display:block}
+.c-stat-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.progress-wrap{display:flex;align-items:center;gap:8px;flex-shrink:0;width:100px}
+.progress-bar{flex:1;height:4px;background:var(--surface3);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .4s}
+
+/* ── GALLERY ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ref-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;cursor:pointer}
+.ref-card:hover{border-color:var(--tiktok);transform:translateY(-2px);box-shadow:0 4px 20px rgba(254,44,85,.15)}
+.ref-thumb{background:var(--surface2);aspect-ratio:9/16;max-height:180px;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative}
+.ref-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
+.ref-card:hover .ref-play{opacity:1}
+.play-circle{width:40px;height:40px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ref-info{padding:10px 12px}
+.ref-creator{font-size:12px;font-weight:600;color:var(--text)}
+.ref-tag{font-size:10px;color:var(--text-muted);margin-top:2px}
+.ref-metrics{display:flex;gap:10px;margin-top:6px}
+.ref-m{font-size:10px;color:var(--text-muted)}
+.ref-m span{color:var(--text);font-weight:600}
+
+/* ── PERFORMANCE ── */
+.perf-rank{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;font-size:12px;font-weight:800;flex-shrink:0}
+.rank-1{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000}
+.rank-2{background:var(--surface3);color:var(--text-soft)}
+.rank-3{background:rgba(160,100,40,.2);color:#CD7F32}
+.rank-n{background:var(--surface2);color:var(--text-muted);font-size:11px}
+
+/* ── CS BOT ── */
+.chat-area{display:flex;flex-direction:column;gap:12px;max-height:320px;overflow-y:auto;margin-bottom:14px;padding:4px}
+.chat-bubble{max-width:75%;padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.6}
+.bubble-user{background:var(--tiktok-pale);border:1px solid rgba(254,44,85,.2);color:var(--text);margin-left:auto;border-radius:12px 12px 3px 12px}
+.bubble-ai{background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:12px 12px 12px 3px}
+.bubble-ai .ai-label{font-size:10px;color:var(--text-muted);font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .15s}
+.chat-input:focus{border-color:var(--tiktok)}
+.chat-input::placeholder{color:var(--text-muted)}
+.cs-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cs-cat{padding:5px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--text-muted);cursor:pointer;transition:all .15s}
+.cs-cat:hover,.cs-cat.active{border-color:var(--tiktok);background:var(--tiktok-pale);color:var(--tiktok)}
+
+/* ── SCOUT ── */
+.scout-input-row{display:flex;gap:8px;margin-bottom:16px}
+.scout-input{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none}
+.scout-input:focus{border-color:var(--purple)}
+.scout-result{background:var(--surface2);border:1px solid var(--border2);border-radius:12px;padding:14px;margin-top:10px;animation:fadeIn .3s ease}
+.scout-score{font-family:'Syne',sans-serif;font-size:36px;font-weight:800}
+
+/* ── LOADING ── */
+.loading-dots{display:inline-flex;gap:4px;align-items:center}
+.loading-dots span{width:6px;height:6px;border-radius:50%;background:var(--tiktok);animation:bounce 1.2s infinite}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-6px);opacity:1}}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:24px;width:520px;max-height:85vh;overflow-y:auto;animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:flex;flex-direction:column;gap:5px}
+.form-field.full{grid-column:1/-1}
+.form-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted)}
+.form-input,.form-select,.form-textarea{background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .15s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--tiktok)}
+.form-select option{background:var(--surface2)}
+.form-textarea{resize:vertical;min-height:70px}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:9px 18px;border-radius:10px;font-size:12px;font-weight:500;opacity:0;transition:all .25s;z-index:999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <div class="logo-gem">R</div>
+      <div>
+        <div class="logo-name">Dr. Rejuall</div>
+        <div class="logo-sub">Ops Hub</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section">Overview</div>
+    <button class="nav-item active" onclick="goTo('dashboard',this)">
+      <span class="nav-icon">⚡</span> Dashboard
+    </button>
+
+    <div class="nav-section">Seeding</div>
+    <button class="nav-item" onclick="goTo('seeding',this)">
+      <span class="nav-icon">🌱</span> Seeding Tracker
+      <span class="nav-badge" id="seedBadge">12</span>
+    </button>
+    <button class="nav-item" onclick="goTo('gallery',this)">
+      <span class="nav-icon">🎬</span> Reference Gallery
+    </button>
+
+    <div class="nav-section">Performance</div>
+    <button class="nav-item" onclick="goTo('performance',this)">
+      <span class="nav-icon">📊</span> Affiliate Stats
+    </button>
+    <button class="nav-item" onclick="goTo('scout',this)">
+      <span class="nav-icon">🔍</span> Creator Scout
+    </button>
+
+    <div class="nav-section">Tools</div>
+    <button class="nav-item" onclick="goTo('cs',this)">
+      <span class="nav-icon">💬</span> CS & Review Bot
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-av">J</div>
+      <div>
+        <div class="user-name">Josh</div>
+        <div class="user-role">Team Lead</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-right">
+      <div class="topbar-badge">
+        <div class="live-dot"></div>
+        TikTok Shop Live
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add Creator</button>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: DASHBOARD ══ -->
+  <div class="page active" id="page-dashboard">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--tiktok)"></div>
+        <span class="kpi-icon">🌱</span>
+        <div class="kpi-label">Active Seedings</div>
+        <div class="kpi-value">47</div>
+        <div class="kpi-sub">Creators in pipeline</div>
+        <div class="kpi-change change-up">↑ +12 this week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--gold)"></div>
+        <span class="kpi-icon">💰</span>
+        <div class="kpi-label">Total GMV</div>
+        <div class="kpi-value">$4.2K</div>
+        <div class="kpi-sub">Last 30 days</div>
+        <div class="kpi-change change-up">↑ +18% vs prev</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--blue)"></div>
+        <span class="kpi-icon">👁️</span>
+        <div class="kpi-label">Total Views</div>
+        <div class="kpi-value">1.6M</div>
+        <div class="kpi-sub">Affiliate content</div>
+        <div class="kpi-change change-up">↑ +34%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--green)"></div>
+        <span class="kpi-icon">🎬</span>
+        <div class="kpi-label">Videos Posted</div>
+        <div class="kpi-value">124</div>
+        <div class="kpi-sub">Affiliate videos live</div>
+        <div class="kpi-change change-up">↑ 23 this week</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mb-16">
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Recent Seeding Activity</div>
+            <div class="card-sub">Latest creator updates</div>
+          </div>
+          <button class="btn btn-ghost" onclick="goTo('seeding',document.querySelector('[onclick*=seeding]'))">View All</button>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Creator</th><th>Product</th><th>Status</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <tr><td><strong>@kbeautymom75</strong></td><td>PDRN Lip Serum</td><td><span class="chip chip-posted">✓ Posted</span></td><td style="color:var(--green);font-weight:700">$134</td></tr>
+            <tr><td><strong>@denverskindoc</strong></td><td>PDRN Cream</td><td><span class="chip chip-posted">✓ Posted</span></td><td style="color:var(--green);font-weight:700">$775</td></tr>
+            <tr><td><strong>@glowwithgrace</strong></td><td>PDRN Cream</td><td><span class="chip chip-sent">→ Sent</span></td><td style="color:var(--text-muted)">—</td></tr>
+            <tr><td><strong>@skinover40daily</strong></td><td>Ceramide</td><td><span class="chip chip-pending">⏳ Pending</span></td><td style="color:var(--text-muted)">—</td></tr>
+            <tr><td><strong>@kristinhaydock</strong></td><td>PDRN Cream</td><td><span class="chip chip-posted">✓ Posted</span></td><td style="color:var(--green);font-weight:700">$367</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Top SKUs -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Revenue by SKU</div>
+            <div class="card-sub">Affiliate-driven sales</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                <span style="font-size:12px;font-weight:600">PDRN Cream 20ml</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700">$2,840</span>
+              </div>
+              <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:78%;background:var(--tiktok)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                <span style="font-size:12px;font-weight:600">PDRN Lip Serum</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700">$612</span>
+              </div>
+              <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:42%;background:var(--gold)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                <span style="font-size:12px;font-weight:600">Ceramide Cream</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700">$388</span>
+              </div>
+              <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:28%;background:var(--cyan)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                <span style="font-size:12px;font-weight:600">Retino-Mela Serum</span>
+                <span style="font-size:12px;color:var(--green);font-weight:700">$192</span>
+              </div>
+              <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:15%;background:var(--purple)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seeding funnel -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Seeding Funnel</div>
+        <div class="card-sub">Creator pipeline overview</div>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center">
+          <div style="background:var(--surface2);border-radius:10px;padding:14px 8px">
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text)">312</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;text-transform:uppercase">Scouted</div>
+            <div style="height:3px;background:var(--surface3);border-radius:2px;margin-top:8px"><div style="width:100%;height:100%;background:var(--text-muted);border-radius:2px"></div></div>
+          </div>
+          <div style="background:var(--blue-pale);border:1px solid rgba(79,142,247,.2);border-radius:10px;padding:14px 8px">
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--blue)">89</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;text-transform:uppercase">Contacted</div>
+            <div style="height:3px;background:var(--surface3);border-radius:2px;margin-top:8px"><div style="width:70%;height:100%;background:var(--blue);border-radius:2px"></div></div>
+          </div>
+          <div style="background:var(--gold-pale);border:1px solid rgba(212,160,23,.2);border-radius:10px;padding:14px 8px">
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--gold)">47</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;text-transform:uppercase">Sample Sent</div>
+            <div style="height:3px;background:var(--surface3);border-radius:2px;margin-top:8px"><div style="width:53%;height:100%;background:var(--gold);border-radius:2px"></div></div>
+          </div>
+          <div style="background:var(--tiktok-pale);border:1px solid rgba(254,44,85,.2);border-radius:10px;padding:14px 8px">
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--tiktok)">31</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;text-transform:uppercase">Video Posted</div>
+            <div style="height:3px;background:var(--surface3);border-radius:2px;margin-top:8px"><div style="width:35%;height:100%;background:var(--tiktok);border-radius:2px"></div></div>
+          </div>
+          <div style="background:var(--green-pale);border:1px solid rgba(34,201,122,.2);border-radius:10px;padding:14px 8px">
+            <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--green)">18</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;text-transform:uppercase">Revenue Gen.</div>
+            <div style="height:3px;background:var(--surface3);border-radius:2px;margin-top:8px"><div style="width:20%;height:100%;background:var(--green);border-radius:2px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: SEEDING TRACKER ══ -->
+  <div class="page" id="page-seeding">
+    <div class="section-head">
+      <div>
+        <div class="section-title">Seeding Tracker</div>
+        <div class="section-sub">크리에이터별 시딩 진행 상태 관리</div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add Creator</button>
+    </div>
+
+    <div class="seeding-filters">
+      <button class="filter-chip active" onclick="filterSeed('all',this)">All (47)</button>
+      <button class="filter-chip" onclick="filterSeed('posted',this)">✓ Posted</button>
+      <button class="filter-chip" onclick="filterSeed('sent',this)">→ Sample Sent</button>
+      <button class="filter-chip" onclick="filterSeed('pending',this)">⏳ Pending</button>
+      <button class="filter-chip" onclick="filterSeed('none',this)">No Response</button>
+      <input type="text" placeholder="🔍  Search creator..." style="margin-left:auto;background:var(--surface2);border:1px solid var(--border2);border-radius:9px;padding:6px 12px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);outline:none;width:180px" oninput="searchCreators(this.value)">
+    </div>
+
+    <div class="card">
+      <div id="seedingList"></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: REFERENCE GALLERY ══ -->
+  <div class="page" id="page-gallery">
+    <div class="section-head">
+      <div>
+        <div class="section-title">Reference Gallery</div>
+        <div class="section-sub">Best performing seeding video references & guides</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="filterGallery('all')">All</button>
+        <button class="btn btn-ghost" onclick="filterGallery('pdrn')">PDRN</button>
+        <button class="btn btn-ghost" onclick="filterGallery('lip')">Lip</button>
+        <button class="btn btn-ghost" onclick="filterGallery('ceramide')">Ceramide</button>
+      </div>
+    </div>
+
+    <!-- Seeding Guide Banner -->
+    <div style="background:linear-gradient(135deg,rgba(254,44,85,.15),rgba(155,109,255,.1));border:1px solid rgba(254,44,85,.2);border-radius:14px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:28px">📋</div>
+      <div style="flex:1">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:3px">Dr. Rejuall Seeding Guide v2.0</div>
+        <div style="font-size:12px;color:var(--text-muted)">크리에이터에게 전달할 콘텐츠 가이드라인 · Key hooks · Do's & Don'ts · Product USPs</div>
+      </div>
+      <button class="btn btn-primary" onclick="showGuide()">View Guide</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- ══ PAGE: AFFILIATE PERFORMANCE ══ -->
+  <div class="page" id="page-performance">
+    <div class="section-head">
+      <div>
+        <div class="section-title">Affiliate Performance</div>
+        <div class="section-sub">GMV · Views · Revenue 통합 성과 분석</div>
+      </div>
+      <button class="btn btn-ghost">Export CSV</button>
+    </div>
+
+    <div class="kpi-grid mb-24">
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--gold)"></div>
+        <div class="kpi-label">Total Affiliate GMV</div>
+        <div class="kpi-value">$4,217</div>
+        <div class="kpi-sub">124 videos · 47 creators</div>
+        <div class="kpi-change change-up">↑ +18%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--blue)"></div>
+        <div class="kpi-label">Avg GMV / Creator</div>
+        <div class="kpi-value">$89.7</div>
+        <div class="kpi-sub">Revenue-generating creators</div>
+        <div class="kpi-change change-up">↑ +$12</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--tiktok)"></div>
+        <div class="kpi-label">Total Views</div>
+        <div class="kpi-value">1.64M</div>
+        <div class="kpi-sub">All affiliate content</div>
+        <div class="kpi-change change-up">↑ +34%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-stripe" style="background:var(--green)"></div>
+        <div class="kpi-label">Conversion Rate</div>
+        <div class="kpi-value">9.3%</div>
+        <div class="kpi-sub">Videos generating revenue</div>
+        <div class="kpi-change change-up">↑ +1.2pp</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Top Creators by Revenue</div>
+          <div class="card-sub">Revenue-generating affiliates ranked</div>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr><th>#</th><th>Creator</th><th>Tier</th><th>Videos</th><th>Views</th><th>GMV</th><th>Avg/Video</th><th>Spark Ads</th></tr>
+        </thead>
+        <tbody id="perfTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: CREATOR SCOUT ══ -->
+  <div class="page" id="page-scout">
+    <div class="section-head">
+      <div>
+        <div class="section-title">Creator Scout</div>
+        <div class="section-sub">AI-powered creator scoring & tier management</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mb-16">
+      <div class="card">
+        <div class="card-head"><div class="card-title">🤖 AI Creator Scorer</div></div>
+        <div class="card-body">
+          <div class="form-grid" style="margin-bottom:12px">
+            <div class="form-field">
+              <label class="form-label">Creator Handle</label>
+              <input class="form-input" id="scout_handle" placeholder="@denverskindoc">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Followers</label>
+              <input class="form-input" id="scout_followers" placeholder="1.2M">
+            </div>
+            <div class="form-field">
+              <label class="form-label">Niche</label>
+              <select class="form-select" id="scout_niche">
+                <option>K-Beauty / Skincare</option>
+                <option>Anti-aging / Mature skin</option>
+                <option>Dermatologist</option>
+                <option>Lifestyle / GRWM</option>
+                <option>Beauty Deals</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Avg Views</label>
+              <input class="form-input" id="scout_views" placeholder="50K">
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="scoreCreator()">✦ Score This Creator</button>
+          <div id="scoutResult" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">Tier System</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface2);border-radius:9px">
+              <span class="tier tier-s">S</span>
+              <div style="flex:1"><div style="font-size:12px;font-weight:600">Super Creator</div><div style="font-size:11px;color:var(--text-muted)">500K+ · K-beauty · High eng.</div></div>
+              <div style="font-size:12px;color:var(--gold);font-weight:700">Free product + Paid</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface2);border-radius:9px">
+              <span class="tier tier-a">A</span>
+              <div style="flex:1"><div style="font-size:12px;font-weight:600">Top Affiliate</div><div style="font-size:11px;color:var(--text-muted)">100K–500K · Proven sales</div></div>
+              <div style="font-size:12px;color:var(--purple);font-weight:700">Free product + 20%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface2);border-radius:9px">
+              <span class="tier tier-b">B</span>
+              <div style="flex:1"><div style="font-size:12px;font-weight:600">Mid Creator</div><div style="font-size:11px;color:var(--text-muted)">10K–100K · Niche focus</div></div>
+              <div style="font-size:12px;color:var(--blue);font-weight:700">Free product only</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface2);border-radius:9px">
+              <span class="tier tier-c">C</span>
+              <div style="flex:1"><div style="font-size:12px;font-weight:600">New / Micro</div><div style="font-size:11px;color:var(--text-muted)">&lt;10K · Testing phase</div></div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:700">Affiliate only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Creator Roster</div><div class="card-sub">Managed creators by tier</div></div>
+      <table class="tbl">
+        <thead><tr><th>Creator</th><th>Tier</th><th>Followers</th><th>Niche</th><th>Status</th><th>Total GMV</th><th>Action</th></tr></thead>
+        <tbody id="rosterTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: CS BOT ══ -->
+  <div class="page" id="page-cs">
+    <div class="section-head">
+      <div>
+        <div class="section-title">CS & Review Bot</div>
+        <div class="section-sub">AI-powered customer service & review reply drafts</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- CS Bot -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">💬 CS Reply Bot</div>
+            <div class="card-sub">TikTok Shop customer messages</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green)">
+            <div class="live-dot"></div> AI Active
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="cs-cats">
+            <button class="cs-cat active" onclick="setCsType(this,'shipping')">📦 Shipping</button>
+            <button class="cs-cat" onclick="setCsType(this,'refund')">💳 Refund</button>
+            <button class="cs-cat" onclick="setCsType(this,'product')">✨ Product</button>
+            <button class="cs-cat" onclick="setCsType(this,'cancel')">🚫 Cancel</button>
+            <button class="cs-cat" onclick="setCsType(this,'collab')">🤝 Collab</button>
+          </div>
+          <div class="chat-area" id="csChat">
+            <div class="chat-bubble bubble-ai">
+              <div class="ai-label">DR. REJUALL BOT</div>
+              Hi! Paste a customer message and I'll draft a reply. Select the category above first.
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="csInput" placeholder="Paste customer message..." onkeydown="if(event.key==='Enter')sendCS()">
+            <button class="btn btn-primary" onclick="sendCS()">Generate</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Bot -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⭐ Review Reply Bot</div>
+            <div class="card-sub">TikTok Shop review responses</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+            <span style="font-size:11px;color:var(--text-muted);font-weight:600">Rating:</span>
+            <div id="starRow" style="display:flex;gap:4px">
+              <span style="font-size:20px;cursor:pointer;opacity:.3" onclick="setStar(1)">⭐</span>
+              <span style="font-size:20px;cursor:pointer;opacity:.3" onclick="setStar(2)">⭐</span>
+              <span style="font-size:20px;cursor:pointer;opacity:.3" onclick="setStar(3)">⭐</span>
+              <span style="font-size:20px;cursor:pointer" onclick="setStar(4)">⭐</span>
+              <span style="font-size:20px;cursor:pointer" onclick="setStar(5)">⭐</span>
+            </div>
+            <span style="font-size:11px;color:var(--text-muted)" id="starLabel">5 stars</span>
+          </div>
+          <div class="chat-area" id="reviewChat">
+            <div class="chat-bubble bubble-ai">
+              <div class="ai-label">REVIEW BOT</div>
+              Paste a customer review and select the star rating. I'll write a warm, on-brand reply.
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="reviewInput" placeholder="Paste customer review..." onkeydown="if(event.key==='Enter')sendReview()">
+            <button class="btn btn-primary" onclick="sendReview()">Reply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ADD CREATOR MODAL -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <div class="modal-title">Add Creator to Seeding</div>
+    <div class="modal-sub">Fill in creator details to add to the seeding tracker</div>
+    <div class="form-grid">
+      <div class="form-field"><label class="form-label">Handle</label><input class="form-input" id="m_handle" placeholder="@creator"></div>
+      <div class="form-field"><label class="form-label">Followers</label><input class="form-input" id="m_followers" placeholder="50K"></div>
+      <div class="form-field"><label class="form-label">Tier</label>
+        <select class="form-select" id="m_tier"><option>S</option><option>A</option><option>B</option><option selected>C</option></select>
+      </div>
+      <div class="form-field"><label class="form-label">Product</label>
+        <select class="form-select" id="m_product">
+          <option>PDRN Cream 20ml</option><option>PDRN Lip Serum</option>
+          <option>Ceramide Cream</option><option>Retino-Mela Serum</option>
+          <option>PDRN Face Mask</option>
+        </select>
+      </div>
+      <div class="form-field"><label class="form-label">Status</label>
+        <select class="form-select" id="m_status">
+          <option>Scouted</option><option>Contacted</option><option>Sample Sent</option>
+          <option>Posted</option><option>No Response</option>
+        </select>
+      </div>
+      <div class="form-field"><label class="form-label">Niche</label>
+        <select class="form-select" id="m_niche">
+          <option>K-Beauty</option><option>Skincare</option><option>Anti-aging</option>
+          <option>Dermatologist</option><option>Lifestyle</option><option>Beauty Deals</option>
+        </select>
+      </div>
+      <div class="form-field full"><label class="form-label">Notes</label><input class="form-input" id="m_notes" placeholder="Optional notes..."></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" style="flex:2" onclick="saveCreator()">Save Creator</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE MODAL -->
+<div class="modal-bg" id="guideModal">
+  <div class="modal" style="width:600px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title">📋 Dr. Rejuall Seeding Guide v2.0</div>
+      <button class="btn btn-ghost" onclick="document.getElementById('guideModal').classList.remove('open')">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.7">
+      <div style="background:var(--tiktok-pale);border:1px solid rgba(254,44,85,.2);border-radius:10px;padding:12px 14px">
+        <div style="font-weight:700;color:var(--tiktok);margin-bottom:6px">🎯 Key Hooks to Use</div>
+        <div style="color:var(--text-soft)">"Korean dermatologists use this PDRN cream in their clinics" · "1200ppm pure salmon DNA" · "Glass skin secret from Korean pharmacy" · "Tried 10 PDRN creams — this one wins"</div>
+      </div>
+      <div style="background:var(--green-pale);border:1px solid rgba(34,201,122,.2);border-radius:10px;padding:12px 14px">
+        <div style="font-weight:700;color:var(--green);margin-bottom:6px">✅ Do's</div>
+        <div style="color:var(--text-soft)">Show texture & application · Mention PDRN concentration (1200ppm) · Tag @Dr.Reju-All Store · Use #drrejuall #pdrn #koreanskincare · Show before/after if possible</div>
+      </div>
+      <div style="background:var(--tiktok-pale);border:1px solid rgba(254,44,85,.2);border-radius:10px;padding:12px 14px">
+        <div style="font-weight:700;color:var(--tiktok);margin-bottom:6px">❌ Don'ts</div>
+        <div style="color:var(--text-soft)">Don't compare to prescription retinol · Don't make medical claims · Don't show competitor products side by side · Don't forget the #ad disclosure</div>
+      </div>
+      <div style="background:var(--purple-pale);border:1px solid rgba(155,109,255,.2);border-radius:10px;padding:12px 14px">
+        <div style="font-weight:700;color:var(--purple);margin-bottom:6px">💡 USPs to Highlight</div>
+        <div style="color:var(--text-soft)">99% Pure Salmon DNA · 1200ppm optimal concentration · Korean Pharmacy exclusive · Gel-type lightweight texture · No stickiness · Suitable for sensitive skin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── NAVIGATION
+const pageTitles = {
+  dashboard:'Dashboard',seeding:'Seeding Tracker',
+  gallery:'Reference Gallery',performance:'Affiliate Performance',
+  scout:'Creator Scout',cs:'CS & Review Bot'
+};
+
+function goTo(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageTitles[page] || page;
+}
+
+// ── DATA
+let creators = [
+  {id:1,handle:'@kbeautymom75',followers:'284K',tier:'A',product:'PDRN Lip Serum',status:'Posted',niche:'K-Beauty',gmv:134,views:88400,notes:''},
+  {id:2,handle:'@denverskindoc',followers:'1.2M',tier:'S',product:'PDRN Cream',status:'Posted',niche:'Dermatologist',gmv:775,views:199300,notes:'Top performer'},
+  {id:3,handle:'@glowwithgrace',followers:'540K',tier:'A',product:'PDRN Cream',status:'Sample Sent',niche:'K-Beauty',gmv:0,views:0,notes:''},
+  {id:4,handle:'@kristinhaydock',followers:'92K',tier:'B',product:'PDRN Cream',status:'Posted',niche:'Skincare',gmv:367,views:16106,notes:''},
+  {id:5,handle:'@skinover40daily',followers:'78K',tier:'B',product:'Ceramide Cream',status:'Contacted',niche:'Anti-aging',gmv:0,views:0,notes:''},
+  {id:6,handle:'@akire_onelove',followers:'44K',tier:'C',product:'PDRN Lip Serum',status:'Posted',niche:'Lifestyle',gmv:0,views:24000,notes:''},
+  {id:7,handle:'@genx_melanie',followers:'61K',tier:'B',product:'PDRN Cream',status:'Scouted',niche:'Anti-aging',gmv:0,views:0,notes:''},
+  {id:8,handle:'@tlynanxio',followers:'33K',tier:'C',product:'PDRN Cream',status:'Posted',niche:'Skincare',gmv:178,views:7526,notes:''},
+];
+
+const statusConfig = {
+  'Posted':    {cls:'chip-posted',  label:'✓ Posted',      pct:100},
+  'Sample Sent':{cls:'chip-sent',   label:'→ Sent',        pct:60},
+  'Contacted': {cls:'chip-pending', label:'📩 Contacted',  pct:30},
+  'Scouted':   {cls:'chip-none',    label:'👁 Scouted',    pct:10},
+  'No Response':{cls:'chip-none',   label:'✕ No Reply',    pct:0},
+};
+
+const tierClass = {S:'tier-s',A:'tier-a',B:'tier-b',C:'tier-c'};
+const tierColors = {S:'var(--gold)',A:'var(--purple)',B:'var(--blue)',C:'var(--text-muted)'};
+
+// ── RENDER SEEDING LIST
+function renderSeeding(list) {
+  const cont = document.getElementById('seedingList');
+  if(!list.length) { cont.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted)">No creators found</div>'; return; }
+  cont.innerHTML = list.map(c => {
+    const st = statusConfig[c.status] || statusConfig['Scouted'];
+    const col = tierColors[c.tier];
+    const pct = st.pct;
+    return `
+    <div class="creator-row">
+      <div class="creator-av" style="background:linear-gradient(135deg,${col},rgba(0,0,0,.5))">${c.handle.replace('@','').slice(0,2).toUpperCase()}</div>
+      <div class="creator-info">
+        <div class="creator-handle">${c.handle}</div>
+        <div class="creator-meta">${c.followers} · ${c.niche} · ${c.product}</div>
+      </div>
+      <div class="creator-stats">
+        <div class="c-stat">
+          <span class="c-stat-val">${c.gmv > 0 ? '$'+c.gmv : '—'}</span>
+          <span class="c-stat-label">GMV</span>
+        </div>
+        <div class="c-stat">
+          <span class="c-stat-val">${c.views > 0 ? (c.views>=1000?(c.views/1000).toFixed(0)+'K':c.views) : '—'}</span>
+          <span class="c-stat-label">Views</span>
+        </div>
+      </div>
+      <span class="tier ${tierClass[c.tier]}">${c.tier}</span>
+      <span class="chip ${st.cls}">${st.label}</span>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+        <span style="font-size:10px;color:var(--text-muted)">${pct}%</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+let seedFilter = 'all';
+function filterSeed(type, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  seedFilter = type;
+  applyFilters();
+}
+function searchCreators(q) {
+  applyFilters(q);
+}
+function applyFilters(q='') {
+  let list = [...creators];
+  if(seedFilter !== 'all') {
+    const map = {posted:'Posted',sent:'Sample Sent',pending:'Contacted',none:'No Response'};
+    list = list.filter(c => c.status === map[seedFilter]);
+  }
+  if(q) list = list.filter(c => c.handle.toLowerCase().includes(q.toLowerCase()));
+  renderSeeding(list);
+}
+
+// ── GALLERY DATA
+const galleryItems = [
+  {creator:'@denverskindoc',tag:'PDRN Cream',views:'199.3K',rev:'$775',type:'pdrn',emoji:'🔬',hook:'Derm rates 67yr old skincare routine'},
+  {creator:'@kbeautymom75',tag:'PDRN Lip Serum',views:'88.4K',rev:'$134',type:'lip',emoji:'💋',hook:'I sleep with my mouth open'},
+  {creator:'@glowwithgrace',tag:'PDRN Cream',views:'876K',rev:'$2,106',type:'pdrn',emoji:'✨',hook:'GRWM with the cream everyone talks about'},
+  {creator:'@kristinhaydock',tag:'PDRN Cream',views:'16.1K',rev:'$367',type:'pdrn',emoji:'💧',hook:'Copper peptide vials — everyone needs them'},
+  {creator:'@skincarewithsarah',tag:'Ceramide Cream',views:'31.2K',rev:'$388',type:'ceramide',emoji:'🏔',hook:'Best PDRN cream for dry skin'},
+  {creator:'@akire_onelove',tag:'PDRN Cream',views:'24K',rev:'—',type:'pdrn',emoji:'🌿',hook:'Korean glass skin secret'},
+  {creator:'@tlynanxio',tag:'PDRN Cream',views:'7.5K',rev:'$178',type:'pdrn',emoji:'🧬',hook:'I wish I started copper peptides sooner'},
+  {creator:'@genx_melanie',tag:'PDRN Cream',views:'11K',rev:'—',type:'pdrn',emoji:'🔭',hook:'Science-forward K-beauty'},
+];
+
+function renderGallery(list) {
+  document.getElementById('galleryGrid').innerHTML = list.map(v => `
+    <div class="ref-card" onclick="toast('Opening: ${v.creator}')">
+      <div class="ref-thumb">
+        <span>${v.emoji}</span>
+        <div class="ref-play"><div class="play-circle">▶</div></div>
+      </div>
+      <div class="ref-info">
+        <div class="ref-creator">${v.creator}</div>
+        <div class="ref-tag">${v.tag}</div>
+        <div style="font-size:11px;color:var(--text-soft);margin-top:4px;font-style:italic">"${v.hook}"</div>
+        <div class="ref-metrics">
+          <div class="ref-m">👁 <span>${v.views}</span></div>
+          <div class="ref-m">💰 <span>${v.rev}</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterGallery(type) {
+  renderGallery(type==='all' ? galleryItems : galleryItems.filter(v=>v.type===type));
+}
+
+// ── PERFORMANCE TABLE
+function renderPerf() {
+  const sorted = [...creators].filter(c=>c.gmv>0).sort((a,b)=>b.gmv-a.gmv);
+  const all = [...creators].sort((a,b)=>b.gmv-a.gmv);
+  document.getElementById('perfTable').innerHTML = all.map((c,i) => {
+    const medals = ['🥇','🥈','🥉'];
+    const rankEl = i<3 ? `<span class="perf-rank rank-${i+1}">${medals[i]}</span>` : `<span class="perf-rank rank-n">${i+1}</span>`;
+    const spark = c.gmv > 200 ? '<span class="chip chip-approved">✓ Eligible</span>' : '<span class="chip chip-none">—</span>';
+    return `<tr>
+      <td>${rankEl}</td>
+      <td><strong>${c.handle}</strong></td>
+      <td><span class="tier ${tierClass[c.tier]}">${c.tier}</span></td>
+      <td>${creators.filter(x=>x.handle===c.handle).length}</td>
+      <td>${c.views>0?(c.views>=1000?(c.views/1000).toFixed(0)+'K':c.views):'—'}</td>
+      <td style="color:${c.gmv>0?'var(--green)':'var(--text-muted)'};font-weight:${c.gmv>0?700:400}">${c.gmv>0?'$'+c.gmv:'—'}</td>
+      <td>${c.gmv>0?'$'+c.gmv:'—'}</td>
+      <td>${spark}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── ROSTER TABLE
+function renderRoster() {
+  document.getElementById('rosterTable').innerHTML = creators.map(c => `
+    <tr>
+      <td><strong>${c.handle}</strong></td>
+      <td><span class="tier ${tierClass[c.tier]}">${c.tier}</span></td>
+      <td>${c.followers}</td>
+      <td>${c.niche}</td>
+      <td><span class="chip ${statusConfig[c.status]?.cls||'chip-none'}">${statusConfig[c.status]?.label||c.status}</span></td>
+      <td style="color:${c.gmv>0?'var(--green)':'var(--text-muted)'};font-weight:${c.gmv>0?700:400}">${c.gmv>0?'$'+c.gmv:'—'}</td>
+      <td><button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="toast('Edit: ${c.handle}')">Edit</button></td>
+    </tr>`).join('');
+}
+
+// ── CS BOT
+let csType = 'shipping';
+let starRating = 5;
+
+function setCsType(btn, type) {
+  document.querySelectorAll('.cs-cat').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  csType = type;
+}
+
+async function sendCS() {
+  const msg = document.getElementById('csInput').value.trim();
+  if(!msg) return;
+  const chat = document.getElementById('csChat');
+  chat.innerHTML += `<div class="chat-bubble bubble-user">${msg}</div>`;
+  chat.innerHTML += `<div class="chat-bubble bubble-ai"><div class="ai-label">DR. REJUALL BOT</div><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  chat.scrollTop = chat.scrollHeight;
+  document.getElementById('csInput').value = '';
+
+  const typeMap = {
+    shipping:'shipping inquiry (tracking, delays, lost packages)',
+    refund:'refund or return request',
+    product:'product inquiry (ingredients, usage, skin type)',
+    cancel:'order cancellation',
+    collab:'collaboration or affiliate partnership inquiry'
+  };
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are a warm, professional CS rep for Dr. Rejuall, a premium K-beauty brand on TikTok Shop. Write a concise reply (under 100 words) for a ${typeMap[csType]}. Be empathetic and helpful. Sign off as "— Dr. Rejuall Team 💖"`,
+        messages:[{role:'user',content:`Customer message: "${msg}"`}]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, could not generate reply.';
+    chat.lastElementChild.innerHTML = `<div class="ai-label">DR. REJUALL BOT</div>${reply}<br><br><button class="btn btn-ghost" style="padding:3px 10px;font-size:10px;margin-top:4px" onclick="copyText(this.previousSibling.previousSibling.textContent)">⎘ Copy</button>`;
+  } catch(e) {
+    chat.lastElementChild.innerHTML = `<div class="ai-label">DR. REJUALL BOT</div>Error generating reply. Please try again.`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendReview() {
+  const msg = document.getElementById('reviewInput').value.trim();
+  if(!msg) return;
+  const chat = document.getElementById('reviewChat');
+  chat.innerHTML += `<div class="chat-bubble bubble-user">${starRating}⭐ — ${msg}</div>`;
+  chat.innerHTML += `<div class="chat-bubble bubble-ai"><div class="ai-label">REVIEW BOT</div><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  chat.scrollTop = chat.scrollHeight;
+  document.getElementById('reviewInput').value = '';
+
+  const tone = starRating >= 4 ? 'warm and appreciative' : starRating === 3 ? 'balanced and constructive' : 'empathetic and problem-solving';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are a social media manager for Dr. Rejuall, a K-beauty brand. Write a ${tone} TikTok review reply under 60 words. Use 1-2 emojis naturally. Sign off as "— Dr. Rejuall Team 💖". For negative reviews, be empathetic and offer resolution.`,
+        messages:[{role:'user',content:`${starRating}-star review: "${msg}"`}]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Could not generate reply.';
+    chat.lastElementChild.innerHTML = `<div class="ai-label">REVIEW BOT</div>${reply}<br><br><button class="btn btn-ghost" style="padding:3px 10px;font-size:10px;margin-top:4px" onclick="copyText(this.previousSibling.previousSibling.textContent)">⎘ Copy</button>`;
+  } catch(e) {
+    chat.lastElementChild.innerHTML = `<div class="ai-label">REVIEW BOT</div>Error. Please try again.`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function setStar(n) {
+  starRating = n;
+  document.querySelectorAll('#starRow span').forEach((s,i) => s.style.opacity = i < n ? '1' : '0.3');
+  document.getElementById('starLabel').textContent = n + ' star' + (n>1?'s':'');
+}
+
+// ── CREATOR SCOUT
+async function scoreCreator() {
+  const handle = document.getElementById('scout_handle').value.trim();
+  const followers = document.getElementById('scout_followers').value.trim();
+  const niche = document.getElementById('scout_niche').value;
+  const views = document.getElementById('scout_views').value.trim();
+  if(!handle) { toast('Enter a creator handle'); return; }
+
+  const result = document.getElementById('scoutResult');
+  result.innerHTML = `<div style="text-align:center;padding:20px"><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are an influencer marketing expert for Dr. Rejuall K-beauty brand on TikTok Shop. Score a creator and respond ONLY in JSON format: {"score":75,"tier":"A","verdict":"Short 1-sentence verdict","strengths":["strength1","strength2"],"concerns":["concern1"],"recommendation":"One actionable sentence","collab_type":"Product Gift + 20% Commission"}`,
+        messages:[{role:'user',content:`Creator: ${handle}, Followers: ${followers}, Niche: ${niche}, Avg Views: ${views}. Score for Dr. Rejuall PDRN skincare TikTok Shop collab.`}]
+      })
+    });
+    const data = await res.json();
+    let parsed;
+    try { parsed = JSON.parse(data.content?.[0]?.text || '{}'); } catch(e) { parsed = {score:70,tier:'B',verdict:'Good potential',strengths:['Relevant niche'],concerns:['Low data'],recommendation:'Start with product gifting',collab_type:'Product Gift'}; }
+
+    const scoreColor = parsed.score>=80?'var(--green)':parsed.score>=60?'var(--gold)':'var(--tiktok)';
+    result.innerHTML = `
+      <div class="scout-result">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+          <div style="text-align:center">
+            <div class="scout-score" style="color:${scoreColor}">${parsed.score}</div>
+            <div style="font-size:10px;color:var(--text-muted)">/ 100</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="tier ${tierClass[parsed.tier]||'tier-b'}">${parsed.tier}</span>
+              <span style="font-size:13px;font-weight:600">${handle}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-soft)">${parsed.verdict}</div>
+            <div style="font-size:11px;color:var(--gold);margin-top:4px;font-weight:600">→ ${parsed.collab_type}</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:var(--green-pale);border-radius:8px;padding:8px 10px">
+            <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px">✓ Strengths</div>
+            ${(parsed.strengths||[]).map(s=>`<div style="font-size:11px;color:var(--text-soft)">· ${s}</div>`).join('')}
+          </div>
+          <div style="background:var(--gold-pale);border-radius:8px;padding:8px 10px">
+            <div style="font-size:10px;font-weight:700;color:var(--gold);margin-bottom:4px">⚠ Watch</div>
+            ${(parsed.concerns||[]).map(s=>`<div style="font-size:11px;color:var(--text-soft)">· ${s}</div>`).join('')}
+          </div>
+        </div>
+        <div style="background:var(--blue-pale);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--blue)">💡 ${parsed.recommendation}</div>
+        <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="addToRoster('${handle}','${parsed.tier}')">+ Add to Seeding Tracker</button>
+      </div>`;
+  } catch(e) {
+    result.innerHTML = '<div style="color:var(--text-muted);font-size:12px">Error scoring. Please try again.</div>';
+  }
+}
+
+function addToRoster(handle, tier) {
+  creators.push({id:Date.now(),handle,followers:document.getElementById('scout_followers').value||'—',tier,product:'PDRN Cream',status:'Scouted',niche:document.getElementById('scout_niche').value,gmv:0,views:0,notes:''});
+  renderSeeding(creators);
+  renderRoster();
+  toast('Added ' + handle + ' to tracker ✓');
+}
+
+// ── MODAL
+function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+function closeModal() { document.getElementById('addModal').classList.remove('open'); }
+document.getElementById('addModal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function saveCreator() {
+  const handle = document.getElementById('m_handle').value.trim();
+  if(!handle) { toast('Handle required'); return; }
+  creators.push({
+    id:Date.now(),
+    handle: handle.startsWith('@')?handle:'@'+handle,
+    followers:document.getElementById('m_followers').value||'—',
+    tier:document.getElementById('m_tier').value,
+    product:document.getElementById('m_product').value,
+    status:document.getElementById('m_status').value,
+    niche:document.getElementById('m_niche').value,
+    gmv:0,views:0,
+    notes:document.getElementById('m_notes').value
+  });
+  renderSeeding(creators);
+  renderRoster();
+  document.getElementById('seedBadge').textContent = creators.length;
+  closeModal();
+  toast('Creator added ✓');
+}
+
+function showGuide() { document.getElementById('guideModal').classList.add('open'); }
+document.getElementById('guideModal').addEventListener('click', e => { if(e.target===e.currentTarget) e.target.classList.remove('open'); });
+
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  toast('Copied ✓');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ── INIT
+renderSeeding(creators);
+renderGallery(galleryItems);
+renderPerf();
+renderRoster();
+</script>
+</body>
+</html>
